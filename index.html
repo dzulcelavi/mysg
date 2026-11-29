@@ -139,6 +139,27 @@ h1.hl span{color:var(--accent)}
 .bform .cseg label:has(input:checked){background:var(--primary);color:#fff}
 .bform .cseg input{position:absolute;opacity:0;width:0;height:0;margin:0;padding:0;border:0}
 .bform .paybtn{width:100%;cursor:pointer}
+.tabbar a.paytab{position:relative}
+.tabbar a.paytab .pq{width:52px;height:52px;margin-top:-26px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgba(1,0,102,.3);border:4px solid #fff}
+.tabbar a.paytab .pq svg{width:24px;height:24px}
+.tabbar a.paytab.on{background:none}
+.scanbig{width:100%;border:0;border-radius:20px;padding:clamp(14px,2.6vh,22px) 18px;display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;text-align:left;cursor:pointer;box-shadow:0 8px 22px rgba(1,0,102,.18);flex:0 0 auto}
+.scanbig .qi{width:clamp(48px,7vh,60px);height:clamp(48px,7vh,60px);border-radius:16px;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:0 0 auto}
+.scanbig .qi svg{width:30px;height:30px}
+.scanbig b{display:block;font:800 1.2rem Nunito,sans-serif}.scanbig small{display:block;opacity:.85;font:600 .8rem Nunito,sans-serif;margin-top:2px}
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1.2vh,10px)}
+.appt{background:#fff;border-radius:16px;padding:clamp(8px,1.5vh,13px) 8px;text-align:center;text-decoration:none;color:var(--ink);box-shadow:0 2px 8px rgba(15,34,48,.04);min-width:0}
+.appt span{display:block;font-size:clamp(20px,3.2vh,26px)}.appt b{display:block;font:800 .86rem Nunito,sans-serif;margin-top:3px}.appt small{display:block;color:var(--muted);font-size:.68rem;line-height:1.25;margin-top:2px}
+.apps.sm .appt{padding:8px 4px;box-shadow:none;background:#F1F3F9}.apps.sm .appt small{display:none}
+.scanov{position:absolute;inset:0;z-index:60;background:#000;overflow:hidden}
+.scanov[hidden]{display:none}
+.scanov video{width:100%;height:100%;object-fit:cover}
+.sframe{position:absolute;left:50%;top:42%;width:64vmin;max-width:260px;aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid #fff;border-radius:22px;box-shadow:0 0 0 2000px rgba(0,0,0,.45)}
+.shint{position:absolute;left:20px;right:20px;top:calc(42% + min(32vmin,130px) + 18px);color:#fff;text-align:center;font:700 .92rem Nunito,sans-serif}
+.sx{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:26px;line-height:1;cursor:pointer}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+.sheet .k{font:800 .8rem Nunito,sans-serif;color:var(--accent)}.sheet h3{margin:2px 0;font-size:1.2rem}.sheet .d{color:var(--muted);font-size:.9rem}
+.screen.fit .scanbig+.cseg{flex:0 0 auto}
 .note{color:var(--muted);font-size:.82rem;margin:18px 4px}
 .tabbar{position:absolute;left:0;right:0;bottom:0;height:calc(var(--tab) + env(safe-area-inset-bottom));padding:6px 10px env(safe-area-inset-bottom);background:#fff;border-radius:22px 22px 0 0;display:flex;box-shadow:0 -4px 20px rgba(15,34,48,.06)}
 .tabbar a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;font:700 .74rem Nunito,sans-serif;color:var(--muted);border-radius:16px}
@@ -161,10 +182,12 @@ h1.hl span{color:var(--accent)}
   <nav class="tabbar" id="tabbar">
     <a href="#home" data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
     <a href="#map" data-t="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Map</a>
+    <a href="#pay" data-t="pay" class="paytab"><span class="pq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 12h8"/></svg></span>Pay</a>
     <a href="#community" data-t="community"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v1"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a5 5 0 0 1 3.5 4.8V20"/></svg>Community</a>
-    <a href="#saved" data-t="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Saved</a>
+
     <a href="#more" data-t="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>More</a>
   </nav>
+  <div class="scanov" id="scanov" hidden><video id="scanv" playsinline muted></video><div class="sframe"></div><p class="shint" id="shint">Point at a DuitNow, PayNow or SGQR code</p><button class="sx" id="scanx" aria-label="Close">×</button><div class="sheet" id="sheet" hidden></div></div>
   <div class="toast" id="toast"></div>
   <div class="install" id="install" role="dialog" aria-label="Install the app"><img src="icons/icon-192.png" alt=""><p id="installtxt"><strong>Install MYSG</strong><br>Add it to your home screen for one-tap access.</p><button id="installbtn">Install</button><button id="installx" aria-label="Dismiss">×</button></div>
 </div>
@@ -314,6 +337,54 @@ function bindBiz(){
     var msg='MYSG Business post\nType: '+(v('bt')==='need'?'Looking For':'Offering')+'\nIndustry: '+(INDK[v('ind')]?INDK[v('ind')].name:v('ind'))+'\nWhat: '+v('title')+(v('desc')?'\nDetails: '+v('desc'):'')+(v('area')?'\nArea: '+v('area'):'')+'\nBusiness: '+v('name')+'\nWhatsApp: '+v('wa');
     window.open('https://wa.me/'+(window.MYSG_BIZ_ADMIN||'')+'?text='+encodeURIComponent(msg),'_blank','noopener'); };
 }
+/* ---------- Pay tab: scan a payment QR, then open your payment app (MYSG never handles money) ---------- */
+var PA=window.MYSG_PAYAPPS||{my:[],sg:[]}, PC='my';
+function appHref(a){ return (a.pkg&&/Android/i.test(navigator.userAgent))?'intent://#Intent;package='+a.pkg+';S.browser_fallback_url='+encodeURIComponent(a.web)+';end':a.web; }
+function appTile(a){ return '<a class="appt" href="'+esc(appHref(a))+'" target="_blank" rel="noopener"><span>'+a.i+'</span><b>'+esc(a.n)+'</b><small>'+esc(a.d)+'</small></a>'; }
+P.pay=function(){
+  return '<button class="scanbig" id="scanbtn"><span class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 12h8"/></svg></span><span><b>Scan to Pay</b><small>DuitNow QR · PayNow · SGQR · NETS</small></span></button>'
+   +'<div class="cseg" style="margin:clamp(10px,2vh,16px) 0 clamp(8px,1.4vh,12px)"><a href="#pay" data-pc="my" class="'+(PC==='my'?'on':'')+'">🇲🇾 Malaysia</a><a href="#pay" data-pc="sg" class="'+(PC==='sg'?'on':'')+'">🇸🇬 Singapore</a></div>'
+   +'<div class="apps" id="apps">'+PA[PC].map(appTile).join('')+'</div>'
+   +'<p class="note" style="margin:auto 4px 0">Payments happen in your own bank or e-wallet app. MYSG never sees your money or card details.</p>'; };
+function tlv(x){ var o={},i=0; while(i+4<=x.length){ var t=x.substr(i,2), l=parseInt(x.substr(i+2,2),10); if(isNaN(l)) break; o[t]=x.substr(i+4,l); i+=4+l; } return o; }
+function readQR(txt){
+  if(/^000201/.test(txt)){ var o=tlv(txt), cc=o['58']||(o['53']==='702'?'SG':o['53']==='458'?'MY':''), all=txt.toUpperCase();
+    var scheme=cc==='MY'?'DuitNow QR':/PAYNOW/.test(all)?'PayNow':/NETS/.test(all)?'NETS / SGQR':cc==='SG'?'SGQR':'Payment QR';
+    return {pay:true, cc:cc, scheme:scheme, name:o['59']||'', city:o['60']||'', amt:o['54']?((o['53']==='458'?'MYR ':o['53']==='702'?'SGD ':'')+o['54']):''}; }
+  return {pay:false, text:txt, url:/^https?:\/\//i.test(txt)?txt:''};
+}
+var SC={stream:null, raf:0, det:null};
+function stopScan(){ cancelAnimationFrame(SC.raf); if(SC.stream){ SC.stream.getTracks().forEach(function(t){t.stop();}); SC.stream=null; } }
+function closeScan(){ stopScan(); $('#scanov').hidden=true; $('#sheet').hidden=true; }
+function showResult(txt){
+  stopScan(); var r=readQR(txt), sh=$('#sheet'), apps=r.cc==='SG'?PA.sg:r.cc==='MY'?PA.my:PA.my.concat(PA.sg);
+  sh.innerHTML=r.pay
+   ?'<div class="k">'+(r.cc==='SG'?'🇸🇬 ':r.cc==='MY'?'🇲🇾 ':'')+esc(r.scheme)+'</div><h3>'+esc(r.name||'Merchant')+'</h3><div class="d">'+esc(r.city)+(r.amt?' · <b>'+esc(r.amt)+'</b>':' · Enter the amount in your app')+'</div><div class="k" style="margin-top:12px">Pay with</div><div class="apps sm">'+apps.slice(0,6).map(appTile).join('')+'</div><p class="note" style="margin:10px 0 0">Your app opens. Scan the same code there to pay.</p><button class="paybtn" id="again" style="width:100%;margin-top:10px">Scan Again</button>'
+   :'<div class="k">Not a payment code</div><div class="d" style="word-break:break-all;margin:6px 0 10px">'+esc(r.text.slice(0,300))+'</div>'+(r.url?'<a class="paybtn" href="'+esc(r.url)+'" target="_blank" rel="noopener" style="display:block;text-align:center;margin-bottom:8px">Open Link</a>':'')+'<button class="paybtn" id="again" style="width:100%">Scan Again</button>';
+  sh.hidden=false; $('#again').onclick=function(){ sh.hidden=true; startScan(); };
+}
+function loadJsQR(cb){ if(window.jsQR) return cb(); var sc=document.createElement('script'); sc.src='jsqr.js'; sc.onload=cb; sc.onerror=function(){ $('#shint').textContent='Scanner could not load. Check your connection.'; }; document.head.appendChild(sc); }
+function startScan(){
+  var ov=$('#scanov'), v=$('#scanv'); ov.hidden=false; $('#sheet').hidden=true; $('#shint').textContent='Point at a DuitNow, PayNow or SGQR code';
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ $('#shint').textContent='Camera not available here. Open MYSG from your home screen or in Chrome or Safari.'; return; }
+  navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(function(st){
+    SC.stream=st; v.srcObject=st; v.play();
+    var cv=document.createElement('canvas'), cx=cv.getContext('2d',{willReadFrequently:true}), busy=false;
+    if('BarcodeDetector' in window){ try{ SC.det=new BarcodeDetector({formats:['qr_code']}); }catch(e){ SC.det=null; } }
+    var tick=function(){ if(!SC.stream) return; SC.raf=requestAnimationFrame(tick); if(busy||v.readyState<2) return;
+      if(SC.det){ busy=true; SC.det.detect(v).then(function(c){ busy=false; if(c[0]&&SC.stream) showResult(c[0].rawValue); }).catch(function(){ busy=false; SC.det=null; }); return; }
+      if(!window.jsQR){ busy=true; loadJsQR(function(){ busy=false; }); return; }
+      var w=v.videoWidth, h=v.videoHeight, sc=Math.min(1,640/Math.max(w,h)); cv.width=w*sc; cv.height=h*sc; cx.drawImage(v,0,0,cv.width,cv.height);
+      var c=jsQR(cx.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height,{inversionAttempts:'dontInvert'}); if(c&&c.data) showResult(c.data); };
+    tick();
+  }).catch(function(){ $('#shint').textContent='Camera permission is needed to scan. Allow it in your browser settings.'; });
+}
+function bindPay(){
+  $('#scanbtn').onclick=startScan; $('#scanx').onclick=closeScan;
+  document.querySelectorAll('[data-pc]').forEach(function(a){a.onclick=function(e){e.preventDefault(); PC=a.dataset.pc; document.querySelectorAll('[data-pc]').forEach(function(x){x.classList.toggle('on',x===a);}); $('#apps').innerHTML=PA[PC].map(appTile).join('');};});
+}
+window.addEventListener('hashchange',function(){ if(location.hash!=='#pay') closeScan(); });
+window.__readQR=readQR; window.__showResult=function(t){ $("#scanov").hidden=false; showResult(t); };
 P.rewards=function(){ var L=level(PTS.total), pct=L.next?Math.min(100,Math.round((PTS.total-L.from)/(L.next[0]-L.from)*100)):100;
   var earn=[['Daily Visit','+5'],['Save a Listing','+2'],['Open a Website or Map','+1'],['Read a Common Term','+1'],['Join a WhatsApp Group','+10']];
   var perks=['Partner Discounts','Free Moving Checklist','Priority Relocation Call','Member Badge'];
@@ -324,7 +395,7 @@ P.rewards=function(){ var L=level(PTS.total), pct=L.next?Math.min(100,Math.round
    +'<p class="note">Points are saved on this device only. Clearing your browser data resets them.</p>'; };
 P.saved=function(){ var s=ALL.filter(function(x){return isSaved(x.i[0]);}); return s.length?s.map(item).join(''):'<p class="empty">Nothing saved yet. Tap 🤍 on any listing to keep it here.</p>'; };
 P.more=function(){ return '<a class="promo" style="margin:4px 0 14px" href="'+MTM+'" target="_blank" rel="noopener"><span class="tag">↗</span><div class="k">Need help with your move?</div><span class="logopill"><img src="icons/mtm-logo.png" alt="Move to Malaysia"></span><span class="chip">movetomalaysia.com</span></a><div class="list"><a class="row" href="#all"><span>▦</span>All Services<small>'+plural(ALL.length)+'</small></a><a class="row" href="#areas-list"><span>📍</span>Browse by Area</a><a class="row" href="#saved"><span>❤️</span>Saved</a><a class="row" href="#rewards"><span>⭐</span>Points & Rewards<small>'+PTS.total+' points</small></a><a class="row" href="#business"><span>🤝</span>Business<small>Supply & demand</small></a><a class="row" href="#advertise"><span>📣</span>Advertise & Get Featured</a></div><p class="note">MYSG lists real companies and services to help you move to and settle in Johor. Listings are for information only and are not endorsements. Details change, so check with each company directly.</p>'; };
-var TITLES={all:'All Services','areas-list':'Browse by Area',map:'Map',community:'Community',saved:'Saved',more:'More',advertise:'Advertise & Get Featured',business:'Business',rewards:'Points & Rewards'};
+var TITLES={all:'All Services','areas-list':'Browse by Area',map:'Map',community:'Community',saved:'Saved',more:'More',advertise:'Advertise & Get Featured',business:'Business',pay:'Pay',rewards:'Points & Rewards'};
 function render(){
   var r=(location.hash||'#home').slice(1)||'home', html, title=null, s=$('#screen');
   if(r.indexOf('c-')===0&&C[r.slice(2)]){ var c=C[r.slice(2)]; title=c.icon+' '+c.name; html=c.items.map(function(i){return item({c:c,i:i});}).join(''); }
@@ -335,12 +406,13 @@ function render(){
   else if(r==='business'){ BI=''; title=TITLES.business; html=P.business(); }
   else if(P[r]&&r!=='home'){ title=TITLES[r]; html=P[r](); }
   else { r='home'; html=P.home(); }
-  bar(title); s.innerHTML=html; s.classList.toggle('fit',r==='home'); s.classList.toggle('mapv',r==='map'); s.scrollTop=0;
-  var tk=r==='home'?'home':r==='map'?'map':r==='community'?'community':r==='saved'?'saved':r==='more'?'more':'';
+  bar(title); s.innerHTML=html; s.classList.toggle('fit',r==='home'||r==='pay'); s.classList.toggle('mapv',r==='map'); s.scrollTop=0;
+  var tk=r==='home'?'home':r==='map'?'map':r==='community'?'community':r==='pay'?'pay':r==='more'?'more':'';
   document.querySelectorAll('#tabbar a').forEach(function(x){x.classList.toggle('on',x.dataset.t===tk);});
   if(r==='home') bindHome();
   if(r==='map') bindMap();
   if(r==='business') bindBiz();
+  if(r==='pay') bindPay();
   if(r==='community'&&$('#tq')){ var tq=$('#tq'); $('#tlist').innerHTML=termsHTML(tq.value.trim()); tq.oninput=function(){ $('#tlist').innerHTML=termsHTML(tq.value.trim()); }; }
 }
 function bindHome(){

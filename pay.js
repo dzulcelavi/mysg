@@ -7,3 +7,23 @@ window.MYSG_PLANS = [
  {name:'Home Banner Slot', desc:'Your own slide in the home screen banner, with your logo.', price:'', link:''},
  {name:'Category Top Spot', desc:'First place in one category, highlighted for visitors.', price:'', link:''},
 ];
+
+/* Pay tab: main payment apps per country. pkg = Android app id (opens the app if installed, else the website). */
+window.MYSG_PAYAPPS = {
+ my:[
+  {n:'Touch \'n Go', i:'🔵', d:'Tolls, parking, DuitNow QR', web:'https://www.touchngo.com.my', pkg:'my.com.tngdigital.ewallet'},
+  {n:'DuitNow', i:'🟣', d:'Scan in any bank or e-wallet app', web:'https://www.duitnow.my'},
+  {n:'Boost', i:'🔴', d:'E-wallet with cashback', web:'https://www.myboost.com.my', pkg:'my.com.myboost'},
+  {n:'GrabPay', i:'🟢', d:'Rides, food and shops', web:'https://www.grab.com/my/pay/', pkg:'com.grabtaxi.passenger'},
+  {n:'ShopeePay', i:'🟠', d:'In the Shopee app', web:'https://shopeepay.com.my', pkg:'com.shopee.my'},
+  {n:'MAE', i:'🟡', d:'Maybank app, DuitNow QR', web:'https://www.maybank2u.com.my', pkg:'com.maybank2u.life'}
+ ],
+ sg:[
+  {n:'PayNow', i:'🟣', d:'In every major bank app', web:'https://www.abs.org.sg/consumer-banking/pay-now'},
+  {n:'PayLah!', i:'🔴', d:'DBS wallet, SGQR', web:'https://www.dbs.com.sg/personal/mobile/paylah/default.page', pkg:'com.dbs.dbspaylah'},
+  {n:'NETS', i:'🔵', d:'Shops and hawkers', web:'https://www.nets.com.sg'},
+  {n:'GrabPay', i:'🟢', d:'Rides, food and shops', web:'https://www.grab.com/sg/pay/', pkg:'com.grabtaxi.passenger'},
+  {n:'ShopeePay', i:'🟠', d:'In the Shopee app', web:'https://shopee.sg', pkg:'com.shopee.sg'},
+  {n:'YouTrip', i:'🟤', d:'Spend MYR at good rates', web:'https://www.youtrip.com'}
+ ]
+};
