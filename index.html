@@ -43,10 +43,10 @@ h1.hl span{color:var(--accent)}
 .shd{display:flex;align-items:baseline;justify-content:space-between;margin:clamp(10px,2.2vh,20px) 0 clamp(6px,1.2vh,10px)}
 .shd h2{margin:0;font-size:1.15rem}
 .shd a{font-weight:700;font-size:.88rem;color:var(--primary);text-decoration:none;margin-left:14px}
-.big{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.4vh,12px)}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.4vh,12px)}
 .bigt{background:#fff;border-radius:18px;padding:clamp(10px,1.8vh,15px) 12px;display:flex;align-items:center;gap:12px;text-decoration:none;min-height:clamp(56px,9vh,84px);box-shadow:0 2px 10px rgba(15,34,48,.04)}
 .bigt .ic{width:clamp(40px,6vh,50px);height:clamp(40px,6vh,50px);border-radius:14px;display:grid;place-items:center;font-size:clamp(20px,3vh,24px);flex:0 0 auto}
-.bigt b{display:block;font-size:.98rem;line-height:1.2}
+.bigt>span:last-child{min-width:0}.bigt b{display:block;overflow-wrap:break-word;font-size:.98rem;line-height:1.2}
 .bigt small{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
 .icons{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(6px,1.4vh,14px) 4px;margin-top:clamp(10px,2vh,18px)}
 .icons a{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;font:600 .78rem Nunito,sans-serif;text-align:center;line-height:1.15}
@@ -242,13 +242,14 @@ function ptsChip(){ return '<a class="pts" href="#rewards" aria-label="Points & 
 (function(){ if(PTS.day.date!==today()){ PTS.day={date:today()}; savePts(); setTimeout(function(){ award(5,'Daily Visit','visit-'+today()); },800); } })();
 var P={};
 P.home=function(){
-  var big=AUD[aud].map(function(id){return C[id];});
-  var rest=D.filter(function(c){return AUD[aud].indexOf(c.id)<0;}).slice(0,7);
+  var B=aud==='business';
+  var big=B?IND.slice(0,4).map(function(n){return {id:n.k,icon:n.icon,name:n.short,href:'#ind-'+n.k,n:bizIn(n.k).length};}):AUD[aud].map(function(id){var c=C[id];return {id:c.id,icon:c.icon,name:c.name,href:'#c-'+c.id,n:c.items.length};});
+  var rest=B?IND.slice(4,11).map(function(n){return {icon:n.icon,short:n.short,href:'#ind-'+n.k};}):D.filter(function(c){return AUD[aud].indexOf(c.id)<0;}).slice(0,7).map(function(c){return {icon:c.icon,short:c.short||c.name,href:'#c-'+c.id};});
   return '<div class="hlrow"><h1 class="hl">To JB, <span>so easy.</span></h1>'+ptsChip()+'</div>'
   +'<label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search '+ALL.length+' companies or services…" autocomplete="off"><div class="sres" id="sres" hidden></div></label>'
-  +'<div class="shd"><h2>Popular</h2><div><a href="#areas-list">By Area</a><a href="#all">All Services</a></div></div>'
-  +'<div class="big">'+big.map(function(c,k){return '<a class="bigt" href="#c-'+c.id+'"><span class="ic" style="background:'+BG[k]+'">'+c.icon+'</span><span><b>'+esc(c.name)+'</b><small>'+count(c)+'</small></span></a>';}).join('')+'</div>'
-  +'<div class="icons">'+rest.map(function(c){return '<a href="#c-'+c.id+'"><span>'+c.icon+'</span>'+esc(c.short||c.name)+'</a>';}).join('')+'<a href="#all"><span>▦</span>More</a></div>'
+  +'<div class="shd"><h2>'+(B?'Industries':'Popular')+'</h2><div>'+(B?'<a href="#business">All Industries</a>':'<a href="#areas-list">By Area</a><a href="#all">All Services</a>')+'</div></div>'
+  +'<div class="big">'+big.map(function(c,k){return '<a class="bigt" href="'+c.href+'"><span class="ic" style="background:'+BG[k]+'">'+c.icon+'</span><span><b>'+esc(c.name)+'</b><small>'+plural(c.n)+'</small></span></a>';}).join('')+'</div>'
+  +'<div class="icons">'+rest.map(function(c){return '<a href="'+c.href+'"><span>'+c.icon+'</span>'+esc(c.short)+'</a>';}).join('')+'<a href="'+(B?'#business':'#all')+'"><span>▦</span>More</a></div>'
   +'<div class="promos" id="promos">'
   +'<a class="promo" href="'+MTM+'" target="_blank" rel="noopener"><span class="tag">↗</span><div class="k">Need help with your move?</div><span class="logopill"><img src="icons/mtm-logo.png" alt="Move to Malaysia"></span><span class="chip">movetomalaysia.com</span></a>'
   /* Advertise slide opens the Advertise & Get Featured plans (prices and payment links live in pay.js) */
@@ -282,16 +283,21 @@ P.advertise=function(){ var plans=window.MYSG_PLANS||[];
    +'<p class="note">Secure payment by HitPay · PayNow, cards, GrabPay. Payments open on HitPay’s secure page; MYSG never sees your card details.</p>'; };
 /* ---------- Business: link supply and demand for all industries (posts live in biz.js) ---------- */
 var BIZ=window.MYSG_BIZ||[], IND=window.MYSG_INDUSTRIES||[], BT='offer', BI='';
-function bizList(){ var l=BIZ.filter(function(b){return b.type===BT&&(!BI||b.industry===BI);});
-  return l.length?l.map(function(b){ var ok=/^\d{8,15}$/.test(b.wa||'');
-    return '<div class="thr"><div class="t"><b>'+esc(b.title)+'</b><div class="d">'+esc(b.desc||'')+'</div><span class="bt">'+esc(b.industry)+(b.area?' · '+esc(b.area):'')+'</span></div>'+(ok?'<a class="wa" href="https://wa.me/'+b.wa+'?text='+encodeURIComponent('Hi, I saw your MYSG post: '+b.title)+'" target="_blank" rel="noopener">WhatsApp</a>':'')+'</div>'; }).join('')
-   :'<p class="empty" style="padding:24px 10px">No '+(BT==='offer'?'offers':'requests')+(BI?' in '+esc(BI):'')+' yet. Be the first to post.</p>'; }
-P.business=function(){ var opts=IND.map(function(n){return '<option>'+esc(n)+'</option>';}).join('');
-  return '<div class="ctop"><p class="note" style="margin:2px 4px 10px">Find suppliers, or find customers. Post what your business offers or needs, in any industry.</p>'
-   +'<div class="cseg" id="bseg"><a href="#business" data-bt="offer" class="'+(BT==='offer'?'on':'')+'">Offering</a><a href="#business" data-bt="need" class="'+(BT==='need'?'on':'')+'">Looking For</a></div>'
-   +'<div class="mchips" id="bchips"><button data-bi="" class="'+(BI?'':'on')+'">All Industries</button>'+IND.map(function(n){return '<button data-bi="'+esc(n)+'" class="'+(BI===n?'on':'')+'">'+esc(n)+'</button>';}).join('')+'</div></div>'
+var INDK={}; IND.forEach(function(n){INDK[n.k]=n;});
+function bizIn(k,t){ return BIZ.filter(function(b){return (!k||b.ind===k)&&(!t||b.type===t);}); }
+function bizCard(b){ var ok=/^\d{8,15}$/.test(b.wa||''), n=INDK[b.ind];
+  return '<div class="item"><div class="t"><b>'+esc(b.title)+'</b><div class="d">'+esc(b.desc||'')+'</div><span class="a">'+(n?n.icon+' '+esc(n.short):'')+(b.area?' · '+esc(b.area):'')+'</span></div><div class="acts">'
+   +(b.web?'<a class="w" href="'+esc(b.web)+'" target="_blank" rel="noopener">Website</a>':'')
+   +(ok?'<a class="w" href="https://wa.me/'+b.wa+'?text='+encodeURIComponent('Hi, I saw your MYSG listing: '+b.title)+'" target="_blank" rel="noopener">WhatsApp</a>':'')+'</div></div>'; }
+function bizList(){ var l=bizIn(BI,BT);
+  return l.length?l.map(bizCard).join('')
+   :'<p class="empty" style="padding:24px 10px">No '+(BT==='offer'?'suppliers':'requests')+(BI&&INDK[BI]?' in '+esc(INDK[BI].name):'')+' yet. Be the first to post.</p>'; }
+P.business=function(){ var opts=IND.map(function(n){return '<option value="'+n.k+'"'+(BI===n.k?' selected':'')+'>'+esc(n.name)+'</option>';}).join('');
+  return '<div class="ctop"><p class="note" style="margin:2px 4px 10px">Find suppliers, or find customers. Companies listed by industry, plus posts from businesses that need something.</p>'
+   +'<div class="cseg" id="bseg"><a href="#business" data-bt="offer" class="'+(BT==='offer'?'on':'')+'">Suppliers ('+bizIn(BI,'offer').length+')</a><a href="#business" data-bt="need" class="'+(BT==='need'?'on':'')+'">Wanted ('+bizIn(BI,'need').length+')</a></div>'
+   +'<div class="mchips" id="bchips"><button data-bi="" class="'+(BI?'':'on')+'">All Industries</button>'+IND.map(function(n){return '<button data-bi="'+n.k+'" class="'+(BI===n.k?'on':'')+'">'+n.icon+' '+esc(n.short)+'</button>';}).join('')+'</div></div>'
    +'<div id="blist">'+bizList()+'</div>'
-   +'<form class="card bform" id="bform"><h3>Post to MYSG Business</h3>'
+   +'<form class="card bform" id="bform"><h3>List your business, or post what you need</h3>'
    +'<div class="cseg"><label><input type="radio" name="bt" value="offer" checked>I Offer</label><label><input type="radio" name="bt" value="need">I Need</label></div>'
    +'<select name="ind" required><option value="">Industry</option>'+opts+'</select>'
    +'<input name="title" required maxlength="80" placeholder="What do you offer or need?">'
@@ -303,9 +309,9 @@ P.business=function(){ var opts=IND.map(function(n){return '<option>'+esc(n)+'</
    +'<p class="note" style="margin:8px 0 0">Your post opens in WhatsApp for you to send. MYSG reviews it, then shows it here. Nothing is sent automatically.</p></form>'; };
 function bindBiz(){
   document.querySelectorAll('[data-bt]').forEach(function(a){a.onclick=function(e){e.preventDefault(); BT=a.dataset.bt; document.querySelectorAll('[data-bt]').forEach(function(x){x.classList.toggle('on',x===a);}); $('#blist').innerHTML=bizList();};});
-  document.querySelectorAll('[data-bi]').forEach(function(b){b.onclick=function(){ BI=b.dataset.bi; document.querySelectorAll('[data-bi]').forEach(function(x){x.classList.toggle('on',x===b);}); $('#blist').innerHTML=bizList();};});
+  document.querySelectorAll('[data-bi]').forEach(function(b){b.onclick=function(){ location.hash=b.dataset.bi?'ind-'+b.dataset.bi:'business'; };});
   $('#bform').onsubmit=function(e){ e.preventDefault(); var f=e.target, v=function(n){return (f.elements[n].value||'').trim();};
-    var msg='MYSG Business post\nType: '+(v('bt')==='need'?'Looking For':'Offering')+'\nIndustry: '+v('ind')+'\nWhat: '+v('title')+(v('desc')?'\nDetails: '+v('desc'):'')+(v('area')?'\nArea: '+v('area'):'')+'\nBusiness: '+v('name')+'\nWhatsApp: '+v('wa');
+    var msg='MYSG Business post\nType: '+(v('bt')==='need'?'Looking For':'Offering')+'\nIndustry: '+(INDK[v('ind')]?INDK[v('ind')].name:v('ind'))+'\nWhat: '+v('title')+(v('desc')?'\nDetails: '+v('desc'):'')+(v('area')?'\nArea: '+v('area'):'')+'\nBusiness: '+v('name')+'\nWhatsApp: '+v('wa');
     window.open('https://wa.me/'+(window.MYSG_BIZ_ADMIN||'')+'?text='+encodeURIComponent(msg),'_blank','noopener'); };
 }
 P.rewards=function(){ var L=level(PTS.total), pct=L.next?Math.min(100,Math.round((PTS.total-L.from)/(L.next[0]-L.from)*100)):100;
@@ -325,6 +331,8 @@ function render(){
   else if(r.indexOf('a-')===0){ var a=decodeURIComponent(r.slice(2)); title='📍 '+a; html=ALL.filter(function(x){return x.i[2]===a;}).map(item).join('')||'<p class="empty">No listings here.</p>'; }
   else if(r==='map'||r==='areas'||r.indexOf('map/')===0){ if(r.indexOf('map/')===0) MAPQ=decodeURIComponent(r.slice(4)); r='map'; title=TITLES.map; html=P.map(); }
   else if(r==='community'||r.indexOf('community/')===0){ var cs=r.split('/'); var csub=cs[1]==='threads'?'threads':'terms', cterm=cs[1]==='t'?decodeURIComponent(cs.slice(2).join('/')):''; r='community'; title=TITLES.community; html=P.community(csub,cterm); }
+  else if(r.indexOf('ind-')===0&&INDK[r.slice(4)]){ BI=r.slice(4); var n=INDK[BI]; title=n.icon+' '+n.name; html=P.business(); r='business'; }
+  else if(r==='business'){ BI=''; title=TITLES.business; html=P.business(); }
   else if(P[r]&&r!=='home'){ title=TITLES[r]; html=P[r](); }
   else { r='home'; html=P.home(); }
   bar(title); s.innerHTML=html; s.classList.toggle('fit',r==='home'); s.classList.toggle('mapv',r==='map'); s.scrollTop=0;
