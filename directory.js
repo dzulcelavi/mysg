@@ -3,7 +3,6 @@
    Every listing also gets a "Map" button that searches Google Maps for it. */
 window.MYSG_DIR = [
  {id:'relocation', tags:'embassy consulate high commission move moving relocate relocation register singaporean malaysian help', short:'Relocation', icon:'🧭', name:'Relocation Help', items:[
-  ['Move to Malaysia','Relocation advice, webinars, house and school tours, and concierge for families and businesses moving from Singapore to Johor.','Johor Bahru','https://movetomalaysia.com/'],
   ['Consulate-General of Singapore in Johor Bahru','Consulate of Singapore in JB: passports and help for Singaporeans in Johor.','Johor Bahru','https://jb.mfa.gov.sg/'],
   ['High Commission of Singapore in Kuala Lumpur','Embassy-level mission of Singapore in Malaysia.','Kuala Lumpur','https://kl.mfa.gov.sg/'],
   ['High Commission of Malaysia in Singapore','Mission of Malaysia in Singapore for Malaysian documents and visas.','Singapore','https://www.kln.gov.my/web/sgp_singapore/home'],

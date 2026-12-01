@@ -44,14 +44,14 @@ h1.hl span{color:var(--accent)}
 .shd h2{margin:0;font-size:1.15rem}
 .shd a{font-weight:700;font-size:.88rem;color:var(--primary);text-decoration:none;margin-left:14px}
 .big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.4vh,12px)}
-.bigt{background:#fff;border-radius:18px;padding:clamp(10px,1.8vh,15px) 12px;display:flex;align-items:center;gap:12px;text-decoration:none;min-height:clamp(56px,9vh,84px);box-shadow:0 2px 10px rgba(15,34,48,.04)}
+.bigt{background:#fff;border-radius:18px;padding:clamp(10px,1.8vh,15px) 12px;display:flex;align-items:center;gap:10px;text-decoration:none;min-height:clamp(56px,9vh,84px);box-shadow:0 2px 10px rgba(15,34,48,.04)}
 .bigt .ic{width:clamp(40px,6vh,50px);height:clamp(40px,6vh,50px);border-radius:14px;display:grid;place-items:center;font-size:clamp(20px,3vh,24px);flex:0 0 auto}
-.bigt>span:last-child{min-width:0}.bigt b{display:block;overflow-wrap:break-word;font-size:.98rem;line-height:1.2}
+.bigt>span:last-child{min-width:0}.bigt b{display:block;font-size:.95rem;line-height:1.2}
 .bigt small{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
 .icons{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(6px,1.4vh,14px) 4px;margin-top:clamp(10px,2vh,18px)}
 .icons a{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;font:600 .78rem Nunito,sans-serif;text-align:center;line-height:1.15}
 .icons span{width:clamp(42px,6.2vh,52px);height:clamp(42px,6.2vh,52px);border-radius:15px;background:#fff;display:grid;place-items:center;font-size:clamp(19px,2.8vh,23px);box-shadow:0 2px 8px rgba(15,34,48,.05)}
-/* Every banner (Move to Malaysia, Advertise on MYSG, future ads) uses the same MYSG navy-to-red gradient; advertiser logos sit on a white pill */
+/* Every banner (Advertise on MYSG, future ads) uses the same MYSG navy-to-red gradient; advertiser logos sit on a white pill */
 .promo{margin-top:auto;display:block;border-radius:20px;padding:clamp(12px,2vh,16px) 16px;color:#fff;text-decoration:none;background:linear-gradient(135deg,#010066 0%,#EF3340 100%);position:relative}
 .promo .k{font:800 .82rem Nunito,sans-serif;color:rgba(255,255,255,.85)}
 .promo h3{margin:3px 0 0;font-size:clamp(1rem,2.4vh,1.15rem);color:#fff}
@@ -197,7 +197,7 @@ h1.hl span{color:var(--accent)}
 <script src="biz.js"></script>
 <script>
 (function(){
-var D=window.MYSG_DIR, MTM='https://movetomalaysia.com/';
+var D=window.MYSG_DIR;
 var $=function(s){return document.querySelector(s);};
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
 var C={}; D.forEach(function(c){C[c.id]=c;});
@@ -228,7 +228,7 @@ function plural(n){return n+' '+(n===1?'listing':'listings');}
 function count(c){return plural(c.items.length);}
 function item(x){
   var i=x.i;
-  return '<div class="item'+(i[0]==='Move to Malaysia'?' star':'')+'"><div class="t"><b>'+esc(i[0])+'</b><div class="d">'+esc(i[1])+'</div><span class="a">'+esc(i[2])+'</span></div><div class="acts">'
+  return '<div class="item'+''+'"><div class="t"><b>'+esc(i[0])+'</b><div class="d">'+esc(i[1])+'</div><span class="a">'+esc(i[2])+'</span></div><div class="acts">'
    +(i[3]?'<a class="w" href="'+esc(i[3])+'" target="_blank" rel="noopener">Website</a>':'')
    +(i[2]!=='Online'&&!(x.c&&x.c.nomap)?'<a class="m" href="#map/'+encodeURIComponent(lq(i))+'">Map</a>':'')
    +'<button class="s" data-save="'+esc(i[0])+'" aria-label="Save">'+(isSaved(i[0])?'❤️':'🤍')+'</button></div></div>';
@@ -240,7 +240,7 @@ function bar(title){
 }
 /* Map query for a listing, and for each category chip */
 function lq(i){ var a=i[2]; if(a==='Nationwide'||a==='Online') return i[0]+', Johor Bahru'; if(a==='Singapore'||a==='Kuala Lumpur') return i[0]+', '+a; return i[0]+', '+a+', Johor'; }
-var CATQ={relocation:'Move to Malaysia, Johor Bahru',gov:'Immigration office Johor Bahru',property:'Real estate agency Johor Bahru',schools:'International schools Johor Bahru',health:'Hospitals Johor Bahru',money:'Banks Johor Bahru',telco:'Mobile phone shops Johor Bahru',utilities:'TNB office Johor Bahru',transport:'RTS Link Bukit Chagar Johor Bahru',shopping:'Shopping malls Johor Bahru',movers:'Movers Johor Bahru',insurance:'Insurance companies Johor Bahru'};
+var CATQ={relocation:'Relocation services Johor Bahru',gov:'Immigration office Johor Bahru',property:'Real estate agency Johor Bahru',schools:'International schools Johor Bahru',health:'Hospitals Johor Bahru',money:'Banks Johor Bahru',telco:'Mobile phone shops Johor Bahru',utilities:'TNB office Johor Bahru',transport:'RTS Link Bukit Chagar Johor Bahru',shopping:'Shopping malls Johor Bahru',movers:'Movers Johor Bahru',insurance:'Insurance companies Johor Bahru'};
 var MAPQ='Johor Bahru, Johor';
 function embUrl(q){return 'https://maps.google.com/maps?q='+encodeURIComponent(q)+'&z=13&output=embed';}
 function gmUrl(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);}
@@ -266,7 +266,7 @@ function ptsChip(){ return '<a class="pts" href="#rewards" aria-label="Points & 
 var P={};
 P.home=function(){
   var B=aud==='business';
-  var big=B?IND.slice(0,4).map(function(n){return {id:n.k,icon:n.icon,name:n.short,href:'#ind-'+n.k,n:bizIn(n.k).length};}):AUD[aud].map(function(id){var c=C[id];return {id:c.id,icon:c.icon,name:c.name,href:'#c-'+c.id,n:c.items.length};});
+  var big=B?IND.slice(0,4).map(function(n){return {id:n.k,icon:n.icon,name:n.short,href:'#ind-'+n.k,n:bizIn(n.k).length};}):AUD[aud].map(function(id){var c=C[id];return {id:c.id,icon:c.icon,name:c.short||c.name,href:'#c-'+c.id,n:c.items.length};});
   var rest=B?IND.slice(4,11).map(function(n){return {icon:n.icon,short:n.short,href:'#ind-'+n.k};}):D.filter(function(c){return AUD[aud].indexOf(c.id)<0;}).slice(0,7).map(function(c){return {icon:c.icon,short:c.short||c.name,href:'#c-'+c.id};});
   return '<div class="hlrow"><h1 class="hl">To JB, <span>so easy.</span></h1>'+ptsChip()+'</div>'
   +'<label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search '+ALL.length+' companies or services…" autocomplete="off"><div class="sres" id="sres" hidden></div></label>'
@@ -274,7 +274,7 @@ P.home=function(){
   +'<div class="big">'+big.map(function(c,k){return '<a class="bigt" href="'+c.href+'"><span class="ic" style="background:'+BG[k]+'">'+c.icon+'</span><span><b>'+esc(c.name)+'</b><small>'+plural(c.n)+'</small></span></a>';}).join('')+'</div>'
   +'<div class="icons">'+rest.map(function(c){return '<a href="'+c.href+'"><span>'+c.icon+'</span>'+esc(c.short)+'</a>';}).join('')+'<a href="'+(B?'#business':'#all')+'"><span>▦</span>More</a></div>'
   +'<div class="promos" id="promos">'
-  +'<a class="promo" href="'+MTM+'" target="_blank" rel="noopener"><span class="tag">↗</span><div class="k">Need help with your move?</div><span class="logopill"><img src="icons/mtm-logo.png" alt="Move to Malaysia"></span><span class="chip">movetomalaysia.com</span></a>'
+  +'<a class="promo" href="#pay"><span class="tag">New</span><div class="k">Scan to Pay</div><h3>Pay with DuitNow, PayNow and SGQR</h3><span class="chip">Touch \'n Go · PayNow · NETS</span></a>'
   /* Advertise slide opens the Advertise & Get Featured plans (prices and payment links live in pay.js) */
   +'<a class="promo" href="#advertise"><span class="tag">Ad Space</span><div class="k">Advertise on MYSG</div><h3>Put your business in front of people moving to JB</h3><span class="chip">Featured Listing</span></a>'
   +'</div><div class="pdots" id="pdots"><i class="on"></i><i></i></div>';
@@ -394,7 +394,7 @@ P.rewards=function(){ var L=level(PTS.total), pct=L.next?Math.min(100,Math.round
    +'<div class="card"><h3>Rewards</h3>'+perks.map(function(r){return '<div class="rrow"><span>'+r+'</span><span class="soon">Coming Soon</span></div>';}).join('')+'</div>'
    +'<p class="note">Points are saved on this device only. Clearing your browser data resets them.</p>'; };
 P.saved=function(){ var s=ALL.filter(function(x){return isSaved(x.i[0]);}); return s.length?s.map(item).join(''):'<p class="empty">Nothing saved yet. Tap 🤍 on any listing to keep it here.</p>'; };
-P.more=function(){ return '<a class="promo" style="margin:4px 0 14px" href="'+MTM+'" target="_blank" rel="noopener"><span class="tag">↗</span><div class="k">Need help with your move?</div><span class="logopill"><img src="icons/mtm-logo.png" alt="Move to Malaysia"></span><span class="chip">movetomalaysia.com</span></a><div class="list"><a class="row" href="#all"><span>▦</span>All Services<small>'+plural(ALL.length)+'</small></a><a class="row" href="#areas-list"><span>📍</span>Browse by Area</a><a class="row" href="#saved"><span>❤️</span>Saved</a><a class="row" href="#rewards"><span>⭐</span>Points & Rewards<small>'+PTS.total+' points</small></a><a class="row" href="#business"><span>🤝</span>Business<small>Supply & demand</small></a><a class="row" href="#advertise"><span>📣</span>Advertise & Get Featured</a></div><p class="note">MYSG lists real companies and services to help you move to and settle in Johor. Listings are for information only and are not endorsements. Details change, so check with each company directly.</p>'; };
+P.more=function(){ return '<div class="list"><a class="row" href="#all"><span>▦</span>All Services<small>'+plural(ALL.length)+'</small></a><a class="row" href="#areas-list"><span>📍</span>Browse by Area</a><a class="row" href="#saved"><span>❤️</span>Saved</a><a class="row" href="#rewards"><span>⭐</span>Points & Rewards<small>'+PTS.total+' points</small></a><a class="row" href="#business"><span>🤝</span>Business<small>Supply & demand</small></a><a class="row" href="#advertise"><span>📣</span>Advertise & Get Featured</a></div><p class="note">MYSG lists real companies and services to help you move to and settle in Johor. Listings are for information only and are not endorsements. Details change, so check with each company directly.</p>'; };
 var TITLES={all:'All Services','areas-list':'Browse by Area',map:'Map',community:'Community',saved:'Saved',more:'More',advertise:'Advertise & Get Featured',business:'Business',pay:'Pay',rewards:'Points & Rewards'};
 function render(){
   var r=(location.hash||'#home').slice(1)||'home', html, title=null, s=$('#screen');
@@ -423,7 +423,7 @@ function bindHome(){
     var h=cats.map(function(c){return '<a href="#c-'+c.id+'"><span>'+c.icon+'</span><span><b>'+esc(c.name)+'</b><small>'+count(c)+'</small></span></a>';}).join('')
       +terms.map(function(t){return '<a href="#community/t/'+encodeURIComponent(t[0])+'"><span>📖</span><span>'+esc(t[0])+'<small>'+esc(t[1])+'</small></span></a>';}).join('')
       +hits.map(function(x){return '<a href="#c-'+x.c.id+'"><span>'+x.c.icon+'</span><span>'+esc(x.i[0])+'<small>'+esc(x.c.name)+' · '+esc(x.i[2])+'</small></span></a>';}).join('');
-    box.hidden=false; box.innerHTML=h||'<a href="'+MTM+'" target="_blank" rel="noopener"><span>🌏</span><span>No match. Ask Move to Malaysia<small>movetomalaysia.com</small></span></a>'; };
+    box.hidden=false; box.innerHTML=h||'<p class="empty" style="padding:14px">No match. Try another word.</p>'; };
   q.onfocus=function(){ if(!q.value.trim()){ box.hidden=false; box.innerHTML=popularHTML(); } };
   q.onblur=function(){ setTimeout(function(){ if(document.activeElement!==q && !q.value.trim()) box.hidden=true; },200); };
   box.onmousedown=function(e){ var b=e.target.closest('[data-pop]'); if(!b) return; e.preventDefault(); q.value=b.dataset.pop; q.oninput(); };

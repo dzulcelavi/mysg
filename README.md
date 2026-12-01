@@ -1,6 +1,6 @@
 # MYSG
 
-An installable directory of companies and services for people moving to and settling in Johor, Malaysia, with a link to [movetomalaysia.com](https://movetomalaysia.com/).
+An installable directory of companies and services for people moving to and settling in Johor, Malaysia.
 
 ## Use it
 
