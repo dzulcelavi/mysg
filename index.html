@@ -173,6 +173,10 @@ h1.hl span{color:var(--accent)}
 .install button{font:700 .88rem Nunito,sans-serif;border:0;border-radius:10px;cursor:pointer}
 #installbtn{background:var(--primary);color:#fff;padding:8px 14px}
 #installx{background:none;font-size:1.4rem;color:var(--muted);padding:0 4px}
+.li{width:1.25em;height:1.25em;display:block}.li.on{fill:var(--accent);stroke:var(--accent)}.acts .s .li{width:20px;height:20px;color:var(--accent)}.pts i .li,.rd .li,.a .li,.mchips .li{display:inline-block;width:1em;height:1em;vertical-align:-.15em}.bigt .ic,.icons span{color:var(--primary)}.list a.row>span{color:var(--primary);display:grid;place-items:center}
+.appt .pb{width:clamp(30px,4.4vh,36px);height:clamp(30px,4.4vh,36px);border-radius:50%;color:#fff;display:grid;place-items:center;font:800 1rem Nunito,sans-serif;margin:0 auto}
+.legal{display:grid;grid-template-columns:1fr 1fr;gap:8px}.legal a{background:#fff;border-radius:12px;padding:11px 8px;text-align:center;text-decoration:none;font-weight:700;color:var(--primary);font-size:.86rem}
+.legaltxt p{font-size:.86rem;line-height:1.45;margin:8px 0;color:var(--ink)}.legaltxt .paybtn{display:block;width:100%;margin:10px 0}
 </style>
 </head>
 <body>
@@ -195,6 +199,7 @@ h1.hl span{color:var(--accent)}
 <script src="terms.js"></script>
 <script src="pay.js"></script>
 <script src="biz.js"></script>
+<script src="icons.js"></script>
 <script>
 (function(){
 var D=window.MYSG_DIR;
@@ -231,7 +236,7 @@ function item(x){
   return '<div class="item'+''+'"><div class="t"><b>'+esc(i[0])+'</b><div class="d">'+esc(i[1])+'</div><span class="a">'+esc(i[2])+'</span></div><div class="acts">'
    +(i[3]?'<a class="w" href="'+esc(i[3])+'" target="_blank" rel="noopener">Website</a>':'')
    +(i[2]!=='Online'&&!(x.c&&x.c.nomap)?'<a class="m" href="#map/'+encodeURIComponent(lq(i))+'">Map</a>':'')
-   +'<button class="s" data-save="'+esc(i[0])+'" aria-label="Save">'+(isSaved(i[0])?'❤️':'🤍')+'</button></div></div>';
+   +'<button class="s" data-save="'+esc(i[0])+'" aria-label="Save">'+MYSG_I('heart',isSaved(i[0])?'on':'')+'</button></div></div>';
 }
 function bar(title){
   if(!title){ $('#bar').innerHTML='<a class="logo" href="#home" aria-label="MYSG home">MY<b>SG</b></a><div class="seg">'+[['all','All'],['family','Family'],['retire','Retire'],['business','Business']].map(function(a){return '<button data-aud="'+a[0]+'" class="'+(aud===a[0]?'on':'')+'">'+a[1]+'</button>';}).join('')+'</div>'; return; }
@@ -260,7 +265,7 @@ function award(pts,label,onceKey,capKey,cap){
   var c=document.querySelectorAll('.pts b'); c.forEach(function(x){x.textContent=PTS.total;});
   toast('+'+pts+' '+(pts===1?'point':'points')+' · '+label);
 }
-function ptsChip(){ return '<a class="pts" href="#rewards" aria-label="Points & Rewards"><i>★</i><b>'+PTS.total+'</b></a>'; }
+function ptsChip(){ return '<a class="pts" href="#rewards" aria-label="Points & Rewards"><i>'+MYSG_I('star')+'</i><b>'+PTS.total+'</b></a>'; }
 /* daily visit */
 (function(){ if(PTS.day.date!==today()){ PTS.day={date:today()}; savePts(); setTimeout(function(){ award(5,'Daily Visit','visit-'+today()); },800); } })();
 var P={};
@@ -272,7 +277,7 @@ P.home=function(){
   +'<label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search '+ALL.length+' companies or services…" autocomplete="off"><div class="sres" id="sres" hidden></div></label>'
   +'<div class="shd"><h2>'+(B?'Industries':'Popular')+'</h2><div>'+(B?'<a href="#business">All Industries</a>':'<a href="#areas-list">By Area</a><a href="#all">All Services</a>')+'</div></div>'
   +'<div class="big">'+big.map(function(c,k){return '<a class="bigt" href="'+c.href+'"><span class="ic" style="background:'+BG[k]+'">'+c.icon+'</span><span><b>'+esc(c.name)+'</b><small>'+plural(c.n)+'</small></span></a>';}).join('')+'</div>'
-  +'<div class="icons">'+rest.map(function(c){return '<a href="'+c.href+'"><span>'+c.icon+'</span>'+esc(c.short)+'</a>';}).join('')+'<a href="'+(B?'#business':'#all')+'"><span>▦</span>More</a></div>'
+  +'<div class="icons">'+rest.map(function(c){return '<a href="'+c.href+'"><span>'+c.icon+'</span>'+esc(c.short)+'</a>';}).join('')+'<a href="'+(B?'#business':'#all')+'"><span>'+MYSG_I('grid')+'</span>More</a></div>'
   +'<div class="promos" id="promos">'
   +'<a class="promo" href="#pay"><span class="tag">New</span><div class="k">Scan to Pay</div><h3>Pay with DuitNow, PayNow and SGQR</h3><span class="chip">Touch \'n Go · PayNow · NETS</span></a>'
   /* Advertise slide opens the Advertise & Get Featured plans (prices and payment links live in pay.js) */
@@ -282,7 +287,7 @@ P.home=function(){
 P.all=function(){ return '<div class="list">'+D.map(function(c){return '<a class="row" href="#c-'+c.id+'"><span>'+c.icon+'</span>'+esc(c.name)+'<small>'+count(c)+'</small></a>';}).join('')+'</div>'; };
 P['areas-list']=function(){
   var m={}; ALL.forEach(function(x){m[x.i[2]]=(m[x.i[2]]||0)+1;});
-  return '<div class="list">'+Object.keys(m).sort(function(a,b){return m[b]-m[a];}).map(function(a){return '<a class="row" href="#a-'+encodeURIComponent(a)+'"><span>📍</span>'+esc(a)+'<small>'+plural(m[a])+'</small></a>';}).join('')+'</div><p class="note">Every listing also has a Map button that shows it on the map.</p>';
+  return '<div class="list">'+Object.keys(m).sort(function(a,b){return m[b]-m[a];}).map(function(a){return '<a class="row" href="#a-'+encodeURIComponent(a)+'"><span>'+MYSG_I('pin')+'</span>'+esc(a)+'<small>'+plural(m[a])+'</small></a>';}).join('')+'</div><p class="note">Every listing also has a Map button that shows it on the map.</p>';
 };
 P.map=function(){ return '<label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="mq" type="search" placeholder="Search places or MYSG listings…" autocomplete="off"><div class="sres" id="msres" hidden></div></label>'
   +'<div class="mchips" id="mchips">'+D.filter(function(c){return !c.nomap;}).map(function(c){return '<button data-mc="'+c.id+'">'+esc(c.short||c.name)+'</button>';}).join('')+'</div>'
@@ -290,17 +295,20 @@ P.map=function(){ return '<label class="search"><svg width="20" height="20" view
 P.community=function(sub,term){
   var top='<div class="ctop"><div class="cseg"><a href="#community" class="'+(sub!=='threads'?'on':'')+'">Common Terms</a><a href="#community/threads" class="'+(sub==='threads'?'on':'')+'">Threads</a></div>';
   if(sub==='threads'){
-    return top+'</div>'+THREADS.map(function(t){ var ok=/^https:\/\/chat\.whatsapp\.com\//.test(t.link||'');
+    return top+'</div>'+THREADS.filter(function(t){return SOON||/^https:\/\/chat\.whatsapp\.com\//.test(t.link||'');}).map(function(t){ var ok=/^https:\/\/chat\.whatsapp\.com\//.test(t.link||'');
       return '<div class="thr"><div class="t"><b>'+esc(t.name)+'</b><div class="d">'+esc(t.desc)+'</div></div>'+(ok?'<a class="wa" href="'+esc(t.link)+'" target="_blank" rel="noopener">Join on WhatsApp</a>':'<span class="soon">Coming Soon</span>')+'</div>'; }).join('')
-      +'<p class="note">Discussion groups on WhatsApp are coming soon.</p>';
+      +(SOON?'<p class="note">Discussion groups on WhatsApp are coming soon.</p>':(THREADS.some(function(t){return /^https:\/\/chat\.whatsapp\.com\//.test(t.link||'');})?'':'<p class="empty">No groups open yet.</p>'));
   }
   return top+'<label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="tq" type="search" placeholder="Search '+TERMS.length+' common terms…" autocomplete="off" value="'+esc(term||'')+'"></label></div><div id="tlist"></div>';
 };
-function termsHTML(v){ var list=v?findTerms(v):TERMS; return list.length?list.map(function(t){return '<div class="term" data-term="'+esc(t[0])+'"><div class="h"><b>'+esc(t[0])+(PTS.once['term-'+t[0]]?'<span class="rd">✓</span>':'')+'</b><span class="tag">'+esc(t[2])+'</span></div><div class="d">'+esc(t[1])+'</div></div>';}).join(''):'<p class="empty">No terms match. Try another word.</p>'; }
+function termsHTML(v){ var list=v?findTerms(v):TERMS; return list.length?list.map(function(t){return '<div class="term" data-term="'+esc(t[0])+'"><div class="h"><b>'+esc(t[0])+(PTS.once['term-'+t[0]]?'<span class="rd">'+MYSG_I('check')+'</span>':'')+'</b><span class="tag">'+esc(t[2])+'</span></div><div class="d">'+esc(t[1])+'</div></div>';}).join(''):'<p class="empty">No terms match. Try another word.</p>'; }
+/* Blueprint step 12: hide 'coming soon' and unfinished items for v1. Set true to show them. */
+var SOON=false;
+function PLANS_LIVE(){ return (window.MYSG_PLANS||[]).some(function(p){return p.price&&PAYOK.test(p.link||'');}); }
 var PAYOK=/^https:\/\/([a-z0-9-]+\.)*(hit-pay\.com|hitpay\.com|hitpayapp\.com|hitpay\.app)\//i;
 P.advertise=function(){ var plans=window.MYSG_PLANS||[];
   return '<p class="note" style="margin-top:4px">Reach families, retirees and businesses moving to JB. Pick a plan below.</p>'
-   +plans.map(function(pl){ var ok=PAYOK.test(pl.link||'');
+   +plans.filter(function(pl){return SOON||(pl.price&&PAYOK.test(pl.link||''));}).map(function(pl){ var ok=PAYOK.test(pl.link||'');
      return '<div class="card plan"><h3>'+esc(pl.name)+'</h3><div class="d" style="color:var(--muted);font-size:.88rem">'+esc(pl.desc)+'</div><div class="pr">'+(pl.price?esc(pl.price):'Price Coming Soon')+'</div><div class="row2">'
       +(ok?'<a class="paybtn" href="'+esc(pl.link)+'" target="_blank" rel="noopener">Pay Now</a>':'<span class="paybtn" aria-disabled="true">Pay Now</span><span class="soon">Coming Soon</span>')+'</div></div>'; }).join('')
    +'<p class="note">Secure payment by HitPay · PayNow, cards, GrabPay. Payments open on HitPay’s secure page; MYSG never sees your card details.</p>'; };
@@ -320,14 +328,14 @@ P.business=function(){ var opts=IND.map(function(n){return '<option value="'+n.k
    +'<div class="cseg" id="bseg"><a href="#business" data-bt="offer" class="'+(BT==='offer'?'on':'')+'">Suppliers ('+bizIn(BI,'offer').length+')</a><a href="#business" data-bt="need" class="'+(BT==='need'?'on':'')+'">Wanted ('+bizIn(BI,'need').length+')</a></div>'
    +'<div class="mchips" id="bchips"><button data-bi="" class="'+(BI?'':'on')+'">All Industries</button>'+IND.map(function(n){return '<button data-bi="'+n.k+'" class="'+(BI===n.k?'on':'')+'">'+n.icon+' '+esc(n.short)+'</button>';}).join('')+'</div></div>'
    +'<div id="blist">'+bizList()+'</div>'
-   +'<form class="card bform" id="bform"><h3>List your business, or post what you need</h3>'
+   +'<form class="card bform" id="bform"><h3>List Your Business or Post a Need</h3>'
    +'<div class="cseg"><label><input type="radio" name="bt" value="offer" checked>I Offer</label><label><input type="radio" name="bt" value="need">I Need</label></div>'
    +'<select name="ind" required><option value="">Industry</option>'+opts+'</select>'
-   +'<input name="title" required maxlength="80" placeholder="What do you offer or need?">'
-   +'<textarea name="desc" maxlength="300" rows="2" placeholder="Details: quantity, budget, timing"></textarea>'
-   +'<input name="area" maxlength="40" placeholder="Area, e.g. Johor Bahru or Singapore">'
-   +'<input name="name" required maxlength="60" placeholder="Business name">'
-   +'<input name="wa" required inputmode="tel" maxlength="20" placeholder="Your WhatsApp number, e.g. +60 12 345 6789">'
+   +'<input name="title" required maxlength="80" placeholder="What You Offer or Need" aria-label="What you offer or need">'
+   +'<textarea name="desc" maxlength="300" rows="2" placeholder="Details" aria-label="Details"></textarea>'
+   +'<input name="area" maxlength="40" placeholder="Area" aria-label="Area">'
+   +'<input name="name" required maxlength="60" placeholder="Business Name" aria-label="Business name">'
+   +'<input name="wa" required inputmode="tel" maxlength="20" placeholder="WhatsApp Number" aria-label="WhatsApp number">'
    +'<button class="paybtn" type="submit">Send Post on WhatsApp</button>'
    +'<p class="note" style="margin:8px 0 0">Your post opens in WhatsApp for you to send. MYSG reviews it, then shows it here. Nothing is sent automatically.</p></form>'; };
 function bindBiz(){
@@ -340,7 +348,7 @@ function bindBiz(){
 /* ---------- Pay tab: scan a payment QR, then open your payment app (MYSG never handles money) ---------- */
 var PA=window.MYSG_PAYAPPS||{my:[],sg:[]}, PC='my';
 function appHref(a){ return (a.pkg&&/Android/i.test(navigator.userAgent))?'intent://#Intent;package='+a.pkg+';S.browser_fallback_url='+encodeURIComponent(a.web)+';end':a.web; }
-function appTile(a){ return '<a class="appt" href="'+esc(appHref(a))+'" target="_blank" rel="noopener"><span>'+a.i+'</span><b>'+esc(a.n)+'</b><small>'+esc(a.d)+'</small></a>'; }
+function appTile(a){ return '<a class="appt" href="'+esc(appHref(a))+'" target="_blank" rel="noopener"><span class="pb" style="background:'+esc(a.c||'#010066')+'">'+esc(a.n.charAt(0))+'</span><b>'+esc(a.n)+'</b><small>'+esc(a.d)+'</small></a>'; }
 P.pay=function(){
   return '<button class="scanbig" id="scanbtn"><span class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 12h8"/></svg></span><span><b>Scan to Pay</b><small>DuitNow QR · PayNow · SGQR · NETS</small></span></button>'
    +'<div class="cseg" style="margin:clamp(10px,2vh,16px) 0 clamp(8px,1.4vh,12px)"><a href="#pay" data-pc="my" class="'+(PC==='my'?'on':'')+'">🇲🇾 Malaysia</a><a href="#pay" data-pc="sg" class="'+(PC==='sg'?'on':'')+'">🇸🇬 Singapore</a></div>'
@@ -391,18 +399,26 @@ P.rewards=function(){ var L=level(PTS.total), pct=L.next?Math.min(100,Math.round
   return '<div class="card"><div class="ptotal"><b>'+PTS.total+'</b><span>points</span></div><div class="lvl"><span>'+esc(L.name)+'</span><span class="nx">'+(L.next?(L.next[0]-PTS.total)+' to '+esc(L.next[1]):'Top Level')+'</span></div><div class="bar2"><i style="width:'+pct+'%"></i></div></div>'
    +'<div class="card"><h3>How to Earn</h3>'+earn.map(function(e){return '<div class="rrow"><span>'+e[0]+'</span><b>'+e[1]+'</b></div>';}).join('')+'</div>'
    +'<div class="card"><h3>Recent Activity</h3>'+(PTS.log.length?PTS.log.slice(0,10).map(function(e){return '<div class="rrow"><span>'+esc(e.l)+'</span><b>+'+e.p+'</b></div>';}).join(''):'<div class="rrow"><span style="color:var(--muted)">No points yet.</span></div>')+'</div>'
-   +'<div class="card"><h3>Rewards</h3>'+perks.map(function(r){return '<div class="rrow"><span>'+r+'</span><span class="soon">Coming Soon</span></div>';}).join('')+'</div>'
+   +(SOON?'<div class="card"><h3>Rewards</h3>'+perks.map(function(r){return '<div class="rrow"><span>'+r+'</span><span class="soon">Coming Soon</span></div>';}).join('')+'</div>':'')
    +'<p class="note">Points are saved on this device only. Clearing your browser data resets them.</p>'; };
-P.saved=function(){ var s=ALL.filter(function(x){return isSaved(x.i[0]);}); return s.length?s.map(item).join(''):'<p class="empty">Nothing saved yet. Tap 🤍 on any listing to keep it here.</p>'; };
-P.more=function(){ return '<div class="list"><a class="row" href="#all"><span>▦</span>All Services<small>'+plural(ALL.length)+'</small></a><a class="row" href="#areas-list"><span>📍</span>Browse by Area</a><a class="row" href="#saved"><span>❤️</span>Saved</a><a class="row" href="#rewards"><span>⭐</span>Points & Rewards<small>'+PTS.total+' points</small></a><a class="row" href="#business"><span>🤝</span>Business<small>Supply & demand</small></a><a class="row" href="#advertise"><span>📣</span>Advertise & Get Featured</a></div><p class="note">MYSG lists real companies and services to help you move to and settle in Johor. Listings are for information only and are not endorsements. Details change, so check with each company directly.</p>'; };
-var TITLES={all:'All Services','areas-list':'Browse by Area',map:'Map',community:'Community',saved:'Saved',more:'More',advertise:'Advertise & Get Featured',business:'Business',pay:'Pay',rewards:'Points & Rewards'};
+P.saved=function(){ var s=ALL.filter(function(x){return isSaved(x.i[0]);}); return s.length?s.map(item).join(''):'<p class="empty">Nothing saved yet. Tap the heart on any listing to keep it here.</p>'; };
+P.more=function(){ var row=function(h,k,t,x){return '<a class="row" href="#'+h+'"><span>'+MYSG_I(k)+'</span>'+t+(x?'<small>'+x+'</small>':'')+'</a>';};
+  return '<div class="list">'+row('all','grid','All Services',plural(ALL.length))+row('areas-list','pin','Browse by Area')+row('saved','heart','Saved')+row('rewards','star','Points & Rewards',PTS.total+' points')+row('business','handshake','Business','Supply & Demand')+(SOON||PLANS_LIVE()?row('advertise','megaphone','Advertise & Get Featured'):'')+'</div>'
+   +'<div class="legal"><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#delete-data">Delete My Data</a><a href="#credits">Credits</a></div>'
+   +'<p class="note">Listings are for information only and are not endorsements. Check details with each company.</p>'; };
+/* ---------- Legal (blueprint: Privacy, Terms, Delete Account, Credits & Licences). Match what v1 actually does. ---------- */
+P.privacy=function(){ return '<div class="card legaltxt"><h3>Privacy Policy</h3><p>MYSG has no accounts and does not collect your name, email or location on its servers.</p><p><b>On this phone only:</b> your saved listings and points are kept in the app’s local storage. You can remove them any time in Delete My Data.</p><p><b>Camera:</b> used only to read a payment QR code in Pay. Images never leave your phone.</p><p><b>WhatsApp posts:</b> a Business post opens in WhatsApp; you choose whether to send it. MYSG keeps what you send only to review and show the post.</p><p><b>Other sites:</b> Map, Website and Pay links open Google Maps, company sites or payment apps under their own privacy policies.</p><p><b>Analytics:</b> none yet. If added, it will be anonymous with personal data masked, and listed here first.</p><p>Questions: contact MYSG through movetomalaysia.com.</p></div>'; };
+P.terms=function(){ return '<div class="card legaltxt"><h3>Terms of Use</h3><p>MYSG is a free directory of companies and services for people moving between Singapore and Malaysia.</p><p>Listings are for information only and are not endorsements. Details, prices and rules change, so check with each company or agency before you act.</p><p>Business posts are reviewed before they show. Do not post anything false, illegal or someone else’s details.</p><p>Payments happen in the payment app or bank you choose, never inside MYSG.</p><p>MYSG is provided as is, without warranty, and is not liable for losses from using listed services.</p></div>'; };
+P['delete-data']=function(){ return '<div class="card legaltxt"><h3>Delete My Data</h3><p>MYSG has no accounts. Everything it keeps about you is on this phone: '+saved.length+' saved listings and '+PTS.total+' points.</p><button class="paybtn" id="wipe" type="button">Delete All My Data</button><p>To remove a Business post you sent on WhatsApp, message MYSG on the same chat and ask for it to be taken down.</p></div>'; };
+P.credits=function(){ return '<div class="card legaltxt"><h3>Credits & Licences</h3><p><b>jsQR</b> (QR reader), Apache License 2.0, by Cosmo Wolfe.</p><p><b>Maps</b> by Google Maps, under Google’s terms.</p><p><b>Fonts:</b> Nunito, SIL Open Font License.</p><p><b>Icons:</b> drawn for MYSG.</p><p><b>Listings:</b> public information from each company’s own website. Names and logos belong to their owners.</p></div>'; };
+var TITLES={privacy:'Privacy',terms:'Terms','delete-data':'Delete My Data',credits:'Credits',all:'All Services','areas-list':'Browse by Area',map:'Map',community:'Community',saved:'Saved',more:'More',advertise:'Advertise',business:'Business',pay:'Pay',rewards:'Points & Rewards'};
 function render(){
   var r=(location.hash||'#home').slice(1)||'home', html, title=null, s=$('#screen');
-  if(r.indexOf('c-')===0&&C[r.slice(2)]){ var c=C[r.slice(2)]; title=c.icon+' '+c.name; html=c.items.map(function(i){return item({c:c,i:i});}).join(''); }
-  else if(r.indexOf('a-')===0){ var a=decodeURIComponent(r.slice(2)); title='📍 '+a; html=ALL.filter(function(x){return x.i[2]===a;}).map(item).join('')||'<p class="empty">No listings here.</p>'; }
+  if(r.indexOf('c-')===0&&C[r.slice(2)]){ var c=C[r.slice(2)]; title=c.short||c.name; html=c.items.map(function(i){return item({c:c,i:i});}).join(''); }
+  else if(r.indexOf('a-')===0){ var a=decodeURIComponent(r.slice(2)); title=a; html=ALL.filter(function(x){return x.i[2]===a;}).map(item).join('')||'<p class="empty">No listings here.</p>'; }
   else if(r==='map'||r==='areas'||r.indexOf('map/')===0){ if(r.indexOf('map/')===0) MAPQ=decodeURIComponent(r.slice(4)); r='map'; title=TITLES.map; html=P.map(); }
   else if(r==='community'||r.indexOf('community/')===0){ var cs=r.split('/'); var csub=cs[1]==='threads'?'threads':'terms', cterm=cs[1]==='t'?decodeURIComponent(cs.slice(2).join('/')):''; r='community'; title=TITLES.community; html=P.community(csub,cterm); }
-  else if(r.indexOf('ind-')===0&&INDK[r.slice(4)]){ BI=r.slice(4); var n=INDK[BI]; title=n.icon+' '+n.name; html=P.business(); r='business'; }
+  else if(r.indexOf('ind-')===0&&INDK[r.slice(4)]){ BI=r.slice(4); var n=INDK[BI]; title=n.short; html=P.business(); r='business'; }
   else if(r==='business'){ BI=''; title=TITLES.business; html=P.business(); }
   else if(P[r]&&r!=='home'){ title=TITLES[r]; html=P[r](); }
   else { r='home'; html=P.home(); }
@@ -421,7 +437,7 @@ function bindHome(){
   q.oninput=function(){ var v=q.value.trim(); if(!v){ box.hidden=false; box.innerHTML=popularHTML(); return; }
     var cats=findCats(v).slice(0,2), terms=findTerms(v).slice(0,2), hits=findListings(v).slice(0,8);
     var h=cats.map(function(c){return '<a href="#c-'+c.id+'"><span>'+c.icon+'</span><span><b>'+esc(c.name)+'</b><small>'+count(c)+'</small></span></a>';}).join('')
-      +terms.map(function(t){return '<a href="#community/t/'+encodeURIComponent(t[0])+'"><span>📖</span><span>'+esc(t[0])+'<small>'+esc(t[1])+'</small></span></a>';}).join('')
+      +terms.map(function(t){return '<a href="#community/t/'+encodeURIComponent(t[0])+'"><span>'+MYSG_I('book')+'</span><span>'+esc(t[0])+'<small>'+esc(t[1])+'</small></span></a>';}).join('')
       +hits.map(function(x){return '<a href="#c-'+x.c.id+'"><span>'+x.c.icon+'</span><span>'+esc(x.i[0])+'<small>'+esc(x.c.name)+' · '+esc(x.i[2])+'</small></span></a>';}).join('');
     box.hidden=false; box.innerHTML=h||'<p class="empty" style="padding:14px">No match. Try another word.</p>'; };
   q.onfocus=function(){ if(!q.value.trim()){ box.hidden=false; box.innerHTML=popularHTML(); } };
@@ -440,7 +456,7 @@ function bindMap(){
   q.oninput=function(){ var v=q.value.trim(); if(!v){ box.hidden=false; box.innerHTML=popularHTML(); return; }
     var cats=findCats(v).slice(0,2), hits=findListings(v).filter(function(x){return x.i[2]!=='Online';}).slice(0,6);
     box.hidden=false; box.innerHTML=cats.map(function(c){return '<a href="#" data-mq="'+esc(CATQ[c.id]||c.name+' Johor Bahru')+'"><span>'+c.icon+'</span><span><b>'+esc(c.name)+'</b><small>Show on map</small></span></a>';}).join('')+hits.map(function(x){return '<a href="#" data-mq="'+esc(lq(x.i))+'"><span>'+x.c.icon+'</span><span>'+esc(x.i[0])+'<small>'+esc(x.c.short||x.c.name)+' · '+esc(x.i[2])+'</small></span></a>';}).join('')
-      +'<a href="#" data-mq="'+esc(v)+'"><span>🔎</span><span>Search the map for “'+esc(v)+'”</span></a>'; };
+      +'<a href="#" data-mq="'+esc(v)+'"><span>'+MYSG_I('search')+'</span><span>Search the map for “'+esc(v)+'”</span></a>'; };
   q.onkeydown=function(e){ if(e.key==='Enter'&&q.value.trim()){ e.preventDefault(); go(q.value.trim()); } };
   box.onclick=function(e){ var a=e.target.closest('[data-mq]'); if(!a) return; e.preventDefault(); go(a.dataset.mq); };
   $('#mchips').onclick=function(e){ var b=e.target.closest('[data-mc]'); if(!b) return; document.querySelectorAll('#mchips button').forEach(function(x){x.classList.toggle('on',x===b);}); q.value=''; box.hidden=true; setMap(CATQ[b.dataset.mc]||(C[b.dataset.mc].name+' Johor Bahru')); };
@@ -448,9 +464,10 @@ function bindMap(){
 document.addEventListener('click',function(e){
   var a=e.target.closest('.acts a.w, .acts a.m'); if(a){ award(1,a.classList.contains('w')?'Opened a Website':'Opened a Map',null,'open',10); return; }
   var w=e.target.closest('.thr a.wa'); if(w){ award(10,'Joined a WhatsApp Group','wa-'+w.getAttribute('href')); return; }
-  var t=e.target.closest('[data-term]'); if(t){ var k='term-'+t.dataset.term; if(!PTS.once[k]){ award(1,'Read a Common Term',k); var b0=t.querySelector('b'); if(b0&&!b0.querySelector('.rd')) b0.insertAdjacentHTML('beforeend','<span class="rd">✓</span>'); } return; }
+  var t=e.target.closest('[data-term]'); if(t){ var k='term-'+t.dataset.term; if(!PTS.once[k]){ award(1,'Read a Common Term',k); var b0=t.querySelector('b'); if(b0&&!b0.querySelector('.rd')) b0.insertAdjacentHTML('beforeend','<span class="rd">'+MYSG_I('check')+'</span>'); } return; }
 });
-document.addEventListener('click',function(e){ var b=e.target.closest('[data-save]'); if(!b) return; if(!isSaved(b.dataset.save)) award(2,'Saved a Listing','save-'+b.dataset.save); toggleSave(b.dataset.save); b.textContent=isSaved(b.dataset.save)?'❤️':'🤍'; if(location.hash==='#saved') render(); });
+document.addEventListener('click',function(e){ if(e.target.id!=='wipe') return; try{localStorage.removeItem('mysg-saved');localStorage.removeItem('mysg-points');}catch(x){} saved=[]; PTS={total:0,log:[],once:{},day:{}}; toast('Your data is deleted'); render(); });
+document.addEventListener('click',function(e){ var b=e.target.closest('[data-save]'); if(!b) return; if(!isSaved(b.dataset.save)) award(2,'Saved a Listing','save-'+b.dataset.save); toggleSave(b.dataset.save); b.innerHTML=MYSG_I('heart',isSaved(b.dataset.save)?'on':''); if(location.hash==='#saved') render(); });
 addEventListener('hashchange',render); render();
 })();
 document.addEventListener('scroll',function(e){ var p=e.target; if(!p||p.id!=='promos') return; var k=Math.round(p.scrollLeft/p.clientWidth); document.querySelectorAll('#pdots i').forEach(function(d,j){d.classList.toggle('on',j===k);}); },true);

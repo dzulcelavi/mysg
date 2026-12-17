@@ -5,23 +5,23 @@
    New posts sent from the app arrive on WhatsApp at MYSG_BIZ_ADMIN for review. */
 window.MYSG_BIZ_ADMIN = '6597883460';
 window.MYSG_INDUSTRIES = [
- {k:'logistics', name:'Logistics & Transport', short:'Logistics', icon:'🚚'},
- {k:'manufacturing', name:'Manufacturing', short:'Factories', icon:'🏭'},
- {k:'construction', name:'Construction & Renovation', short:'Construction', icon:'🏗️'},
- {k:'professional', name:'Accounting & Legal', short:'Accounting & Legal', icon:'💼'},
- {k:'fnb', name:'Food & Beverage', short:'F&B', icon:'🍜'},
- {k:'it', name:'IT & Digital', short:'IT & Digital', icon:'💻'},
- {k:'manpower', name:'Recruitment & Manpower', short:'Manpower', icon:'👷'},
- {k:'finance', name:'Finance & Grants', short:'Finance', icon:'💰'},
- {k:'energy', name:'Energy & Solar', short:'Energy', icon:'⚡'},
- {k:'agri', name:'Agriculture & Plantation', short:'Agriculture', icon:'🌾'},
- {k:'industrial', name:'Industrial Property', short:'Industrial Land', icon:'🏢'},
- {k:'retail', name:'Retail & Wholesale', short:'Wholesale', icon:'🛍️'},
- {k:'hospitality', name:'Tourism & Hospitality', short:'Hospitality', icon:'🏨'},
- {k:'automotive', name:'Automotive', short:'Automotive', icon:'🚗'},
- {k:'facilities', name:'Cleaning & Facilities', short:'Facilities', icon:'🧹'},
- {k:'events', name:'Events & Media', short:'Events', icon:'🎤'},
- {k:'others', name:'Others', short:'Others', icon:'▫️'}
+ {k:'logistics', name:'Logistics & Transport', short:'Logistics', icon:'truck'},
+ {k:'manufacturing', name:'Manufacturing', short:'Factories', icon:'factory'},
+ {k:'construction', name:'Construction & Renovation', short:'Construction', icon:'crane'},
+ {k:'professional', name:'Accounting & Legal', short:'Accounting & Legal', icon:'briefcase'},
+ {k:'fnb', name:'Food & Beverage', short:'F&B', icon:'bowl'},
+ {k:'it', name:'IT & Digital', short:'IT & Digital', icon:'laptop'},
+ {k:'manpower', name:'Recruitment & Manpower', short:'Manpower', icon:'helmet'},
+ {k:'finance', name:'Finance & Grants', short:'Finance', icon:'coins'},
+ {k:'energy', name:'Energy & Solar', short:'Energy', icon:'bolt'},
+ {k:'agri', name:'Agriculture & Plantation', short:'Agriculture', icon:'leaf'},
+ {k:'industrial', name:'Industrial Property', short:'Industrial Land', icon:'building'},
+ {k:'retail', name:'Retail & Wholesale', short:'Wholesale', icon:'bag'},
+ {k:'hospitality', name:'Tourism & Hospitality', short:'Hospitality', icon:'bed'},
+ {k:'automotive', name:'Automotive', short:'Automotive', icon:'car'},
+ {k:'facilities', name:'Cleaning & Facilities', short:'Facilities', icon:'broom'},
+ {k:'events', name:'Events & Media', short:'Events', icon:'mic'},
+ {k:'others', name:'Others', short:'Others', icon:'dots'}
 ];
 window.MYSG_BIZ = [
  {type:'offer', ind:'logistics', title:'Port of Tanjung Pelepas', desc:'Major container port in Johor for shipping and transhipment.', area:'Gelang Patah', web:'https://www.ptp.com.my'},
